@@ -424,7 +424,7 @@ function applyFilter(): void {
   const cluster = store.mergedClusters().find((c) => c.id === active) ?? null;
   // One window for the whole bar, the one set on the daemon it is anchored to. Recents mixes
   // daemons, and a project ageing out on a clock the user cannot see from here reads as a bug.
-  const cutoff = Date.now() - recentHours() * 60 * 60 * 1000;
+  const cutoff = view().recentUnlimited ? 0 : Date.now() - recentHours() * 60 * 60 * 1000;
   const latestByKey = new Map<string, number>();
 
   for (const { group, key } of groups) {
@@ -551,12 +551,9 @@ function hideFromRecents(key: string): void {
   if (!daemon) return;
   const state = store.getState(daemon);
   const now = Date.now();
-  // Past the longest window a hide can no longer matter, so old entries are dropped.
-  const oldest = now - MAX_RECENT_HOURS * 60 * 60 * 1000;
-  const hidden = Object.fromEntries(Object.entries(state.recentHidden ?? {}).filter(([, at]) => at >= oldest));
   const recentRank = { ...(state.recentRank ?? {}) };
   delete recentRank[key];
-  store.setState(daemon, { ...state, recentHidden: { ...hidden, [key]: now }, recentRank });
+  store.setState(daemon, { ...state, recentHidden: { ...state.recentHidden, [key]: now }, recentRank });
 }
 
 /** Keeps presses on the hide button away from the project row (open, drag, context menu). */
@@ -832,7 +829,7 @@ function renderBar(bar: El, onAdd: () => void): void {
   const setActive = (id: string | null) => store.setActive(id);
   bar.replaceChildren(
     circle({
-      label: t().recentsTooltip(recentHours()),
+      label: view().recentUnlimited ? t().unlimitedHint : t().recentsTooltip(recentHours()),
       ringKey: "recent",
       active: active === null,
       onClick: () => setActive(null),

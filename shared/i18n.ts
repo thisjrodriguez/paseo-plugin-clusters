@@ -3,6 +3,8 @@ export type Language = "en" | "es";
 const en = {
   recentsLabel: "Recents",
   recentsTooltip: (hours: number) => `Used in the last ${hours} h`,
+  unlimited: "Unlimited",
+  unlimitedHint: "Previously used projects stay in Recents regardless of age.",
   recentWindow: "TIME IN RECENTS",
   recentWindowHint: (hours: number) => `Projects leave Recents after ${hours} h without use.`,
   hideFromRecents: "Hide from Recents until used again",
@@ -61,6 +63,8 @@ const en = {
 const es: typeof en = {
   recentsLabel: "Recientes",
   recentsTooltip: (hours) => `Usados en las últimas ${hours} h`,
+  unlimited: "Infinito",
+  unlimitedHint: "Los proyectos usados permanecen en Recientes sin caducar.",
   recentWindow: "TIEMPO EN RECIENTES",
   recentWindowHint: (hours) => `Los proyectos salen de Recientes tras ${hours} h sin uso.`,
   hideFromRecents: "Ocultar de Recientes hasta que se vuelva a usar",

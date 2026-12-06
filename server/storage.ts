@@ -75,7 +75,7 @@ export async function writeClusters({ state }: RpcInput<typeof writeState>) {
   if (stored && state.revision < stored.revision) return { revision: stored.revision };
   await mkdir(dirname(FILE), { recursive: true });
   const temporary = `${FILE}.tmp`;
-  await writeFile(temporary, JSON.stringify(state, null, 2), "utf8");
+  await writeFile(temporary, JSON.stringify({ ...state, recentUnlimited: state.recentUnlimited ?? stored?.recentUnlimited }, null, 2), "utf8");
   await rename(temporary, FILE);
   return { revision: state.revision };
 }

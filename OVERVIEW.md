@@ -6,7 +6,7 @@ The row sits above the workspace list and stays visible when "New workspace" is 
 
 ## Features
 
-- **Recents.** Projects used recently, 24 hours by default and adjustable from 1 to 48 in the Clusters screen. A project enters at the top once, keeps its place until you drag it, and drops out when the window passes without a message to one of its sessions. You can hide a project from Recents until it is used again.
+- **Recents.** Projects used recently, 24 hours by default and adjustable from 1 to 48 hours or Unlimited in the Clusters screen. A project enters at the top once, keeps its place until you drag it, and drops out when the window passes without a message to one of its sessions. You can hide a project from Recents until it is used again.
 - **All.** The full list, as Paseo shows it.
 - **Status rings.** Dashed while a workspace in the cluster is running, green when one has finished and you have not opened it yet.
 - **Drag and drop.** Drag a project onto a circle to move it into that cluster, or within the list to order it. Circles reorder by dragging too.

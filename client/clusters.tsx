@@ -523,10 +523,19 @@ export function ClustersSurface({ theme, layout, host, navigation, daemon }: Clu
       <View style={{ gap: 6 }}>
         <Text style={styles.section}>{strings.recentWindow}</Text>
         <View style={styles.rowWrap}>
-          {stepButton("−", strings.decrease, hours <= MIN_RECENT_HOURS, () => setHours(hours - 1))}
-          <Text style={[styles.title, { minWidth: 64, textAlign: "center" }]}>{hours} h</Text>
-          {stepButton("+", strings.increase, hours >= MAX_RECENT_HOURS, () => setHours(hours + 1))}
-          <Text style={styles.muted}>{strings.recentWindowHint(hours)}</Text>
+          {stepButton("−", strings.decrease, Boolean(state.recentUnlimited) || hours <= MIN_RECENT_HOURS, () => setHours(hours - 1))}
+          <Text style={[styles.title, { minWidth: 64, textAlign: "center" }]}>{state.recentUnlimited ? "∞" : `${hours} h`}</Text>
+          {stepButton("+", strings.increase, Boolean(state.recentUnlimited) || hours >= MAX_RECENT_HOURS, () => setHours(hours + 1))}
+          <Pressable
+            accessibilityRole="button"
+            aria-pressed={Boolean(state.recentUnlimited)}
+            accessibilityLabel={strings.unlimited}
+            style={state.recentUnlimited ? styles.button : styles.ghost}
+            onPress={() => setState(daemon, { ...state, recentUnlimited: !state.recentUnlimited })}
+          >
+            <Text style={state.recentUnlimited ? styles.buttonText : styles.title}>∞ {strings.unlimited}</Text>
+          </Pressable>
+          <Text style={styles.muted}>{state.recentUnlimited ? strings.unlimitedHint : strings.recentWindowHint(hours)}</Text>
         </View>
       </View>
 

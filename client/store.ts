@@ -38,6 +38,7 @@ export interface ClusterState {
   recentOrder?: string[];
   /** How long a project stays in Recents, in hours (1–48, default 24). */
   recentHours?: number;
+  recentUnlimited?: boolean;
   /** Projects hidden from Recents, with when; they come back once used after that. */
   recentHidden?: Record<string, number>;
 }
@@ -48,6 +49,7 @@ export interface SharedState {
   recentRank?: Record<string, number>;
   recentOrder?: string[];
   recentHours?: number;
+  recentUnlimited?: boolean;
   recentHidden?: Record<string, number>;
   revision: number;
 }
@@ -185,6 +187,7 @@ function sameShared(a: ClusterState, b: ClusterState): boolean {
   return (
     JSON.stringify(a.clusters) === JSON.stringify(b.clusters) &&
     JSON.stringify(a.recentRank ?? {}) === JSON.stringify(b.recentRank ?? {}) &&
+    Boolean(a.recentUnlimited) === Boolean(b.recentUnlimited) &&
     (a.recentHours ?? DEFAULT_RECENT_HOURS) === (b.recentHours ?? DEFAULT_RECENT_HOURS) &&
     JSON.stringify(a.recentHidden ?? {}) === JSON.stringify(b.recentHidden ?? {})
   );
@@ -200,6 +203,7 @@ function push(entry: Entry): void {
       clusters: entry.state.clusters,
       recentRank: entry.state.recentRank,
       recentOrder: orderOfRanks(entry.state.recentRank),
+      recentUnlimited: entry.state.recentUnlimited,
       recentHours: entry.state.recentHours,
       recentHidden: entry.state.recentHidden,
       revision: entry.revision,
@@ -236,6 +240,7 @@ function adopt(entry: Entry, incoming: SharedState): void {
     clusters: dedupe(shared.clusters),
     recentRank: ranked.recentRank,
     recentOrder: shared.recentOrder,
+    recentUnlimited: shared.recentUnlimited,
     recentHours: shared.recentHours,
     recentHidden: shared.recentHidden,
     active: active !== null && active !== ALL_ID && !shared.clusters.some((c) => c.id === active) ? null : active,

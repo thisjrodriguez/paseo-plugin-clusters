@@ -27,6 +27,7 @@ export const stateSchema = z.object({
   /** The same order as a list, for clients older than 0.3.0. */
   recentOrder: z.array(z.string()).optional(),
   /** How long a project stays in Recents, in hours (1–48). */
+  recentUnlimited: z.boolean().optional(),
   recentHours: z.number().int().min(1).max(48).optional(),
   /** Projects hidden from Recents, and when; they return once used after that. */
   recentHidden: z.record(z.string(), z.number()).optional(),

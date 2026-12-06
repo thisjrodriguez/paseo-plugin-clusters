@@ -16,7 +16,7 @@ paseo plugin install github:thisjrodriguez/paseo-plugin-clusters
 ## What it does
 
 - **Circles in the sidebar.** The row sits above the workspace list even when "New workspace" is hidden. Selecting a cluster shows its projects.
-- **Recents.** Projects used recently (24 hours by default, adjustable from 1 to 48 in the Clusters
+- **Recents.** Projects used recently (24 hours by default, adjustable from 1 to 48 or Unlimited in the Clusters
   screen). A project enters at the top once, then keeps its place until you drag it elsewhere, and
   drops out once that time passes without use — use being your last message to one of its
   sessions. A project on the list keeps all of its sessions.

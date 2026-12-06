@@ -16,7 +16,7 @@ paseo plugin install github:thisjrodriguez/paseo-plugin-clusters
 ## Qué hace
 
 - **Círculos en la barra lateral.** La fila aparece encima de la lista de espacios de trabajo incluso si ocultas «Nuevo espacio de trabajo». Al pulsar un clúster, la lista muestra sus proyectos.
-- **⚡ Recientes.** Los proyectos usados recientemente (24 horas por defecto, ajustable de 1 a 48
+- **⚡ Recientes.** Los proyectos usados recientemente (24 horas por defecto, ajustable de 1 a 48 o con el botón «∞ Infinito»
   en la pantalla Clusters). Entran arriba la primera vez, después mantienen su sitio y los
   reordenas tú. Cuando pasa ese tiempo sin usarlos, desaparecen; usarlos es escribirle a alguna
   de sus sesiones. Un proyecto en la lista muestra todas sus sesiones.

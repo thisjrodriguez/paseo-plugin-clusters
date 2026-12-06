@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- Add an optional Unlimited button to Recents. Turning it off restores the previous time window (#2).
+
 ## 0.5.9
 
 - Keep cluster circles above the workspace list even when the New workspace button is hidden (#1).
