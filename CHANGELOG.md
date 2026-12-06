@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.9
+
+- Keep cluster circles above the workspace list even when the New workspace button is hidden (#1).
+
 ## 0.5.8
 
 - The docs note that the circles need the "New workspace" button visible in the sidebar (#1).

@@ -872,9 +872,8 @@ function renderBar(bar: El, onAdd: () => void): void {
 function mountBar(onAdd: () => void): El | null {
   const existing = document.querySelector(`#${BAR_ID}`);
   if (existing) return existing;
-  const newButton = document.querySelector('[data-testid="sidebar-global-new-workspace"]');
-  const nav = newButton?.parentElement?.parentElement;
-  if (!nav?.parentElement) return null;
+  const list = document.querySelector('[data-testid="sidebar-project-workspace-list-scroll"]');
+  if (!list?.parentElement) return null;
   const bar = document.createElement("div");
   bar.setAttribute("id", BAR_ID);
   Object.assign(bar.style, {
@@ -894,7 +893,7 @@ function mountBar(onAdd: () => void): El | null {
   barStyle.setProperty("-webkit-app-region", "no-drag");
   barStyle.setProperty("app-region", "no-drag");
   renderBar(bar, onAdd);
-  nav.parentElement.insertBefore(bar, nav);
+  list.parentElement.insertBefore(bar, list);
   return bar;
 }
 

@@ -2,7 +2,7 @@ Groups your projects into clusters and shows them as a row of circles above the 
 
 ## How it works
 
-The row sits above the "New workspace" button and is anchored to it, so it only appears while that button is visible in the sidebar. If you hid "New workspace", turn it back on to see the circles.
+The row sits above the workspace list and stays visible when "New workspace" is hidden.
 
 ## Features
 
